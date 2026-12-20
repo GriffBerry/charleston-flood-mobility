@@ -1,0 +1,31 @@
+# Flood thresholds for the Charleston Harbor tide gauge (NOAA CO-OPS 8665530).
+# Values are NWS Charleston's official thresholds in feet above MLLW. They are checked against
+# the CO-OPS metadata API (`nws_*` flood levels, stored relative to station datum) by
+# `flood_mobility.config.verify_against_metadata`. See ADR-0003.
+# Verified 2026-12-20.
+
+[station]
+id = "8665530"
+name = "Charleston, SC (Cooper River Entrance)"
+datum = "MLLW"
+units = "ft"
+datum_epoch = "1983-2001"          # CO-OPS datums page: NTDE epoch, accepted 2003-04-17
+metadata_url = "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8665530.json?expand=floodlevels,datums"
+
+[[threshold]]
+name = "minor"
+ft_mllw = 7.0
+metadata_key = "nws_minor"
+source = "https://www.weather.gov/chs/criteria (Coastal Flood Advisory: 7.0 to 7.9 ft MLLW, Charleston Harbor)"
+
+[[threshold]]
+name = "moderate"
+ft_mllw = 7.5
+metadata_key = "nws_moderate"
+source = "https://www.weather.gov/chs/coastalflood (database thresholds 7.0 / 7.5 / 8.0 ft MLLW)"
+
+[[threshold]]
+name = "major"
+ft_mllw = 8.0
+metadata_key = "nws_major"
+source = "https://www.weather.gov/chs/criteria (Coastal Flood Warning: 8.0 ft MLLW or greater)"

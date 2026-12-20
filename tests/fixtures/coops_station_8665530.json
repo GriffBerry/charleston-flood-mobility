@@ -1,0 +1,25 @@
+{
+  "count": 1,
+  "stations": [
+    {
+      "id": "8665530",
+      "floodlevels": {
+        "nos_minor": 10.4,
+        "nos_moderate": 11.33,
+        "nos_major": 12.6,
+        "nws_minor": 9.77,
+        "nws_moderate": 10.27,
+        "nws_major": 10.77
+      },
+      "datums": {
+        "epoch": "1983-2001",
+        "units": "feet",
+        "datums": [
+          {"name": "STND", "description": "Station Datum", "value": 0.0},
+          {"name": "MHHW", "description": "Mean Higher-High Water", "value": 8.53},
+          {"name": "MLLW", "description": "Mean Lower-Low Water", "value": 2.76}
+        ]
+      }
+    }
+  ]
+}
