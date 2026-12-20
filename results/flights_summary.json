@@ -1,0 +1,236 @@
+{
+  "band_pp": 2.0,
+  "baseline_disrupted_pct": 20.112,
+  "checks": {
+    "placebo_lead_48h": {
+      "ci_pp": [
+        -2.40607,
+        0.0478736
+      ],
+      "coef_pp": -1.1791,
+      "label": "Placebo: tide 48 h in the future",
+      "verdict": "inconclusive"
+    },
+    "placebo_minus_364d": {
+      "ci_pp": [
+        -1.7591,
+        0.819627
+      ],
+      "coef_pp": -0.469737,
+      "label": "Placebo: tide from 364 days earlier",
+      "verdict": "no effect"
+    },
+    "placebo_plus_364d": {
+      "ci_pp": [
+        -0.121929,
+        2.38645
+      ],
+      "coef_pp": 1.13226,
+      "label": "Placebo: tide from 364 days later",
+      "verdict": "inconclusive"
+    },
+    "placebo_subflood": {
+      "ci_pp": [
+        -0.763739,
+        0.291453
+      ],
+      "coef_pp": -0.236143,
+      "label": "Placebo: sub-flood high water (6.0-6.9 ft)",
+      "verdict": "no effect"
+    },
+    "rob_6min": {
+      "ci_pp": [
+        -0.696398,
+        1.40589
+      ],
+      "coef_pp": 0.354746,
+      "label": "Robustness: 6-minute maximum in the hour",
+      "verdict": "no effect"
+    },
+    "rob_drop_tropical": {
+      "ci_pp": [
+        -1.10143,
+        1.2663
+      ],
+      "coef_pp": 0.0824351,
+      "label": "Robustness: drop hours within 24 h of a tropical system",
+      "verdict": "no effect"
+    },
+    "rob_hac": {
+      "ci_pp": [
+        -1.14036,
+        1.14874
+      ],
+      "coef_pp": 0.00418883,
+      "label": "Robustness: Newey-West HAC (48 lags)",
+      "verdict": "no effect"
+    },
+    "rob_metar_rain": {
+      "ci_pp": [
+        -1.15579,
+        1.23541
+      ],
+      "coef_pp": 0.0398131,
+      "label": "Robustness: heavy rain from METAR intensity",
+      "verdict": "no effect"
+    },
+    "rob_no_covid": {
+      "ci_pp": [
+        -1.46549,
+        1.02999
+      ],
+      "coef_pp": -0.21775,
+      "label": "Robustness: exclude Mar 2020 - Jun 2021",
+      "verdict": "no effect"
+    }
+  },
+  "ci_level": 0.9,
+  "departures": 404549,
+  "event_study": [
+    {
+      "ci_hi_pp": 2.33193,
+      "ci_lo_pp": -1.60242,
+      "diff_pp": 0.275471,
+      "event_hours": 1005,
+      "flag": "tide_flood",
+      "weeks": 246
+    },
+    {
+      "ci_hi_pp": 30.6041,
+      "ci_lo_pp": 24.0978,
+      "diff_pp": 27.3573,
+      "event_hours": 598,
+      "flag": "heavy_rain",
+      "weeks": 322
+    },
+    {
+      "ci_hi_pp": 49.229,
+      "ci_lo_pp": 34.7582,
+      "diff_pp": 42.154,
+      "event_hours": 242,
+      "flag": "high_wind",
+      "weeks": 119
+    },
+    {
+      "ci_hi_pp": 8.74415,
+      "ci_lo_pp": 6.7532,
+      "diff_pp": 7.75495,
+      "event_hours": 6800,
+      "flag": "ifr",
+      "weeks": 903
+    },
+    {
+      "ci_hi_pp": 15.4612,
+      "ci_lo_pp": 12.5619,
+      "diff_pp": 13.934,
+      "event_hours": 2097,
+      "flag": "thunder",
+      "weeks": 479
+    },
+    {
+      "ci_hi_pp": 58.5228,
+      "ci_lo_pp": 35.0864,
+      "diff_pp": 47.356,
+      "event_hours": 215,
+      "flag": "tropical",
+      "weeks": 27
+    }
+  ],
+  "h3_verdict": "no effect",
+  "hours_dropped_no_tide": 0,
+  "hours_dropped_no_weather": 159,
+  "hours_in_main_model": 120240,
+  "hours_with_departures": 120399,
+  "tide_flood_departures_in_model": 3853,
+  "tide_flood_hours_in_model": 1137,
+  "tide_main_ci_analytic_pp": [
+    -1.1888,
+    1.19717
+  ],
+  "tide_main_ci_boot_pp": [
+    -1.14416,
+    1.25849
+  ],
+  "tide_main_ci_used_pp": [
+    -1.14416,
+    1.25849
+  ],
+  "tide_main_coef_pp": 0.00418883,
+  "tide_no_weather_ci_used_pp": [
+    0.00388055,
+    2.81983
+  ],
+  "tide_no_weather_coef_pp": 1.41139,
+  "tide_no_weather_verdict": "effect",
+  "weather": {
+    "heavy_rain": {
+      "boot_pp": [
+        10.8373,
+        16.1657
+      ],
+      "ci_pp": [
+        10.7429,
+        16.0866
+      ],
+      "coef_pp": 13.4147,
+      "hours": 645,
+      "p_holm": 7.38386e-16
+    },
+    "high_wind": {
+      "boot_pp": [
+        20.0098,
+        28.8917
+      ],
+      "ci_pp": [
+        20.353,
+        29.3314
+      ],
+      "coef_pp": 24.8422,
+      "hours": 272,
+      "p_holm": 1.02348e-18
+    },
+    "ifr": {
+      "boot_pp": [
+        4.61776,
+        6.23968
+      ],
+      "ci_pp": [
+        4.75524,
+        6.38946
+      ],
+      "coef_pp": 5.57235,
+      "hours": 7838,
+      "p_holm": 2.88366e-27
+    },
+    "thunder": {
+      "boot_pp": [
+        9.41839,
+        11.9677
+      ],
+      "ci_pp": [
+        9.55265,
+        12.1151
+      ],
+      "coef_pp": 10.8339,
+      "hours": 2261,
+      "p_holm": 3.21198e-40
+    },
+    "tropical": {
+      "boot_pp": [
+        19.402,
+        43.6828
+      ],
+      "ci_pp": [
+        22.1429,
+        44.9034
+      ],
+      "coef_pp": 33.5231,
+      "hours": 220,
+      "p_holm": 1.40445e-06
+    }
+  },
+  "window": [
+    "2004-01-01",
+    "2026-10-31"
+  ]
+}
