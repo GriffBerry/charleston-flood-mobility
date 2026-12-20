@@ -34,7 +34,7 @@ fetch (polite, cached) -> dated read-only snapshots + manifest -> pandera valida
 ```
 Risk = **exposure** (hours the Charleston Harbor gauge spends above NWS flood lines) × **sensitivity** (how a transport system responds per flood hour). Flights are the first system measured. The flight analysis was [pre-registered](docs/analysis-plan.md) before any flight data was read, including the expected answer (no tide effect once weather is controlled) and the rule for calling it.
 
-**The data is small:** 927,520 hourly tide readings, 2,714,814 6-minute readings and 70,781 CHS flight records. It runs on a laptop with DuckDB; no cloud warehouse, no orchestrator ([ADR-0001](docs/decisions/0001-scope-and-stack.md)).
+**The data is small:** 927,520 hourly tide readings, 2,714,814 6-minute readings and 75,128 CHS flight records. It runs on a laptop with DuckDB; no cloud warehouse, no orchestrator ([ADR-0001](docs/decisions/0001-scope-and-stack.md)).
 
 ## 6. How to run it
 ```bash
