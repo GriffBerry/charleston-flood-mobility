@@ -48,6 +48,27 @@ TERM_LABELS = {
     **{k: v[0].upper() + v[1:] for k, v in WEATHER_LABELS.items()},
 }
 
+SHORT_LABELS = {
+    "tide_flood": "Flood tide",
+    "heavy_rain": "Heavy rain",
+    "high_wind": "High wind",
+    "ifr": "IFR",
+    "thunder": "Thunderstorm",
+    "tropical": "Tropical storm",
+    "holiday": "Holiday",
+    "main": "Main model",
+    "no_weather": "No weather controls",
+    "placebo_minus_364d": "Placebo: -364 days",
+    "placebo_plus_364d": "Placebo: +364 days",
+    "placebo_subflood": "Placebo: 6.0–6.9 ft",
+    "placebo_lead_48h": "Placebo: 48 h lead",
+    "rob_drop_tropical": "Drop tropical hours",
+    "rob_6min": "6-minute maximum",
+    "rob_metar_rain": "METAR rain",
+    "rob_hac": "Newey-West errors",
+    "rob_no_covid": "Drop COVID months",
+}
+
 
 @dataclass(frozen=True)
 class Table:
@@ -151,6 +172,7 @@ def flight_specs_tables(r: Report) -> tuple[dict[str, Any], dict[str, Table]]:
     band = float(r.flights["band_pp"])
     main = coef_rows(m, "main")
     main["label"] = main["term"].map(TERM_LABELS)
+    main["short"] = main["term"].map(SHORT_LABELS)
     checks = []
     for name, info in r.flights["checks"].items():
         row = m[(m["model"] == name) & (m["tide_term"] == m["term"])]
@@ -158,11 +180,14 @@ def flight_specs_tables(r: Report) -> tuple[dict[str, Any], dict[str, Table]]:
             continue
         rr = coef_rows(row, name).iloc[0].copy()
         rr["label"] = info["label"]
+        rr["short"] = SHORT_LABELS.get(name, info["label"])
         checks.append(rr)
     nw = coef_rows(m, "no_weather", ["tide_flood"]).iloc[0].copy()
     nw["label"] = "No weather controls"
+    nw["short"] = SHORT_LABELS["no_weather"]
     mn = main[main["term"] == "tide_flood"].iloc[0].copy()
     mn["label"] = "Main model"
+    mn["short"] = SHORT_LABELS["main"]
     checks_df = pd.DataFrame([mn, nw, *checks])
     dose = coef_rows(m, "dose")
     dose = dose[dose["term"].str.startswith("tide_")].copy()

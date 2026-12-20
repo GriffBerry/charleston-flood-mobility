@@ -187,13 +187,16 @@ def nws_spec(nws: pd.DataFrame, first_year: int = 1980) -> Spec:
 def coef_spec(rows: pd.DataFrame, band: float, x_title: str) -> Spec:
     """Dot-and-whisker of coefficients (pp) with the pre-registered +/- band shaded."""
     df = rows[["label", "coef", "lo", "hi"]].copy()
-    order = list(df["label"])
+    # Short axis labels keep the plot readable at phone width; the tooltip and the table
+    # beside every chart carry the full label.
+    df["short"] = rows["short"] if "short" in rows else rows["label"]
+    order = list(df["short"])
     y = {
-        "field": "label",
+        "field": "short",
         "type": "nominal",
         "title": None,
         "sort": order,
-        "axis": {"labelLimit": 260},
+        "axis": {"labelLimit": 120},
     }
     tooltip = [
         {"field": "label", "title": "Term"},
