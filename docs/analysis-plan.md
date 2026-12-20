@@ -115,4 +115,18 @@ The five weather coefficients (H4) are secondary. They are reported with 90% CIs
 - NWS's own summary sentence ("57 events a year since 2020") disagrees with its own table: 2020–2025 averages 60.8 there. We report both and the arithmetic.
 
 ## Deviations from plan
-_None yet._
+Each entry says whether it was written before or after the result it affects was computed.
+
+### 2026-12-20: exposure details the plan left open (written before any exposure result)
+1. **Incomplete years.** A year counts toward decade means only if at least 95% of its hours have an hourly reading. Excluded years are still shown and flagged. The running year (2026) is shown year-to-date and never enters a decade mean.
+2. **The 6-minute upper bound, made precise.** "6-minute count" (section 9) means the number of clock hours whose highest 6-minute reading reaches the threshold. An hour counts only if it has at least 8 of its 10 readings. A year uses this bound only if such hours cover at least 95% of the year; otherwise its upper bound is extrapolated.
+3. **Pre-1996 extrapolation.** Upper bound = hourly count × the median upper/lower ratio over complete 1996+ years, computed separately per threshold.
+4. **Hourly-peak events (section 10)**: an hour higher than each of the 6 hours before it and at least as high as each of the 6 hours after it.
+5. **NWS comparison years** follow NWS's local (LST/LDT) calendar: CO-OPS high/low times are converted from GMT to `America/New_York` before counting.
+
+### 2026-12-20: flight-panel details (written before any flight result)
+1. **Hours with no weather observation** have unknown flags. They are dropped from the models (complete cases); the count is reported.
+2. **Arrival dates.** BTS `FlightDate` is the scheduled departure date. An arrival is moved to the next day when `CRSArrTime < CRSDepTime`. This is approximate for non-Eastern origins and only affects the secondary arrivals outcome.
+3. **Tropical hours** include every HURDAT2 status (TS, HU, extratropical, subtropical...) whenever the 34-kt radii place KCHS inside the wind field. Hours between two fixes are interpolated only when both fixes have all four radii.
+4. **Fixed effects are absorbed, not estimated.** The 168 hour-of-week and ~275 year×month dummies are removed by weighted alternating projections (Frisch-Waugh-Lovell), then statsmodels WLS runs on the demeaned data with ISO-week clustered errors. The coefficients are identical to the full dummy regression (a test checks this). The small-sample correction counts the absorbed dummies.
+5. **Bootstrap scope.** The 2,000-replicate week-block bootstrap is run for the main model and the no-weather model. Placebos and robustness checks use the analytic cluster-robust interval only, to keep the rebuild under the CI time limit.
