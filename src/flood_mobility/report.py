@@ -31,6 +31,13 @@ def ci(lo: float, hi: float) -> str:
     return f"{lo:+.1f} to {hi:+.1f}"
 
 
+def wider(a: list[float], b: list[float] | None) -> list[float]:
+    """The wider of the analytic and bootstrap intervals (analysis plan section 9)."""
+    if b is None or any(x != x for x in b) or b[1] - b[0] <= a[1] - a[0]:
+        return a
+    return b
+
+
 @dataclass
 class Report:
     headline: str
@@ -125,10 +132,12 @@ def findings(ex: dict[str, Any], decades: pd.DataFrame, fl: dict[str, Any] | Non
         out.append("Too few weather hours to rank weather effects.")
         return out
     top, second = ranked[0], ranked[1]
+    top_ci = wider(w[top]["ci_pp"], w[top].get("boot_pp"))
+    second_ci = wider(w[second]["ci_pp"], w[second].get("boot_pp"))
     out.append(
         f"The largest weather estimates: hours with {WEATHER_LABELS[top]} change the disrupted "
-        f"share by {pp(w[top]['coef_pp'])} points ({ci(*w[top]['ci_pp'])}), and hours with "
-        f"{WEATHER_LABELS[second]} by {pp(w[second]['coef_pp'])} ({ci(*w[second]['ci_pp'])}), "
+        f"share by {pp(w[top]['coef_pp'])} points ({ci(*top_ci)}), and hours with "
+        f"{WEATHER_LABELS[second]} by {pp(w[second]['coef_pp'])} ({ci(*second_ci)}), "
         f"against a baseline of {fl['baseline_disrupted_pct']:.0f}% of departures disrupted "
         "(90% intervals)."
     )
@@ -136,8 +145,10 @@ def findings(ex: dict[str, Any], decades: pd.DataFrame, fl: dict[str, Any] | Non
 
 
 LIMITS = [
-    "Flights are the only transport outcome so far. Road and port sensitivity need data that "
-    "isn't openly downloadable (SCDOT's hourly traffic counts are shared on request).",
+    "Flights are the only transport outcome so far. Port traffic (NOAA's ship-position data) "
+    "isn't analyzed yet, and road sensitivity needs data that isn't openly downloadable: "
+    "SCDOT shows its hourly traffic counts online but its site doesn't allow automated "
+    "downloads.",
     "The airport sits inland, about 10 m up, so the flight result says nothing about downtown "
     "streets, which flood at these same tide levels.",
     "The flight models are associations with fixed effects and weather controls, not a "
@@ -151,8 +162,8 @@ def limits(fl: dict[str, Any] | None) -> list[str]:
     out = list(LIMITS)
     if fl is not None:
         out.append(
-            f"Rare events rest on few hours: {fl['weather']['tropical']['hours']} departure "
-            f"hours inside a tropical-storm wind field and {fl['tide_flood_hours_in_model']} "
+            f"Rare events rest on few hours: {fl['weather']['tropical']['hours']:,} departure "
+            f"hours inside a tropical-storm wind field and {fl['tide_flood_hours_in_model']:,} "
             "tidal flood hours, so those two estimates are the least certain."
         )
     return out

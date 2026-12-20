@@ -214,7 +214,7 @@ def flight_specs_tables(r: Report) -> tuple[dict[str, Any], dict[str, Table]]:
             [
                 [str(t.hours), f"{int(t.departures):,}"]
                 + [
-                    _f(getattr(t, c), "{:,.0f}")
+                    _f(getattr(t, c) / t.departures, "{:.2f}")
                     for c in (
                         "carrier_min",
                         "weather_min",

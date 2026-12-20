@@ -21,7 +21,7 @@ Live site: https://griffberry.github.io/charleston-flood-mobility/
 {{ loop.index }}. {{ f }}
 {% endfor %}
 
-Also checked: reproducing the official NWS event counts from raw gauge data. The pre-registered bar (within ±2 events in at least 90% of years, {{ ex.nws_years[0] }}–{{ ex.nws_years[1] }}) was {{ "met" if ex.nws_pass else "not met" }}: {{ "%.1f" | format(100 * ex.nws_share_within_band) }}% of years. {% if ex.nws_unexplained_years %}Unexplained years: {{ ex.nws_unexplained_years | join(", ") }}.{% else %}Every missed year ({{ ex.nws_missed_years | join(", ") }}) traces to NOAA's fitted high/low curve; raw 6-minute peaks match NWS in {{ "%.0f" | format(100 * ex.nws_sixmin_share_within_band) }}% of years since 1996.{% endif %}
+Also checked: reproducing the official NWS event counts from raw gauge data. The pre-registered bar (within ±2 events in at least 90% of years, {{ ex.nws_years[0] }}–{{ ex.nws_years[1] }}) was {{ "met" if ex.nws_pass else "not met" }}: {{ "%.1f" | format(100 * ex.nws_share_within_band) }}% of years. {% if ex.nws_unexplained_years %}Unexplained years: {{ ex.nws_unexplained_years | join(", ") }}.{% else %}Every missed year ({{ ex.nws_missed_years | join(", ") }}) traces to NOAA's fitted high/low curve; raw 6-minute peaks match NWS in {{ "%.0f" | format(100 * ex.nws_sixmin_share_within_band) }}% of years since 1996.{% endif +%}
 
 ## 4. What this can't tell you
 {% for l in report.limits %}

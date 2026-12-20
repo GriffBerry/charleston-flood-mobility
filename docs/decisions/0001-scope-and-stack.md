@@ -9,7 +9,7 @@ The question is how much coastal flooding disrupts Charleston's transportation, 
 Recon on 2026-12-20 found:
 - **Tides are robust.** NOAA CO-OPS 8665530 has verified hourly heights from 1921-10-01, 6-minute data from the mid-1990s, and keyless JSON/CSV endpoints.
 - **Flights are available.** BTS on-time files come monthly (latest: Oct 2026). Charleston (CHS) is a small slice of each file.
-- **Roads are blocked for automation.** SCDOT's hourly counts sit behind a portal whose robots.txt disallows everything except two map pages. A data request is pending, and yearly AADT is the documented fallback (ADR-0008, P5).
+- **Roads are blocked for automation.** SCDOT's hourly counts sit behind a portal whose robots.txt disallows everything except two map pages. A data request to SCDOT is planned, and yearly AADT is the documented fallback (ADR-0008, P5).
 
 Data size: about 1M hourly tide rows, about 2.6M 6-minute rows, about 1M CHS flight rows across 2004–2026, and about 200k hourly weather rows. That is a few hundred MB after filtering, so laptop-sized.
 
