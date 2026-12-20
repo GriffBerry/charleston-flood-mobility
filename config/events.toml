@@ -1,0 +1,39 @@
+# Event cutoffs, fixed by docs/analysis-plan.md section 3 (registered 2026-12-20).
+# Changing any value requires a dated entry in that file's "Deviations from plan".
+
+[tide]
+flood_ft_mllw = 7.0            # NWS Charleston Coastal Flood Advisory lower bound
+moderate_ft_mllw = 7.5
+major_ft_mllw = 8.0
+dose_bins_ft_mllw = [6.0, 6.5, 7.0, 7.5, 8.0]
+placebo_subflood_ft_mllw = [6.0, 7.0]   # [low, high)
+
+[weather]
+heavy_rain_in_per_hr = 0.30    # strictly greater than; FMH-1 (2019) Table 8-1
+gust_kt = 35                   # >=; NWS CHS Wind Advisory 40 mph = 34.8 kt
+sustained_kt = 27              # >=; NWS CHS Wind Advisory 30 mph = 26.1 kt
+ifr_ceiling_ft = 1000          # strictly less than; AWC flight categories
+ifr_visibility_mi = 3.0
+lifr_ceiling_ft = 500
+lifr_visibility_mi = 1.0
+thunder_token = "TS"           # any wxcodes token containing TS, including VCTS
+
+[tropical]
+radius = "34kt"                # quadrant-specific HURDAT2 wind radii, interpolated hourly
+exclusion_window_hours = 24
+
+[holidays]
+calendar = "US federal"
+pad_days = 1
+
+[flights]
+airport = "CHS"
+local_tz = "America/New_York"
+start = "2004-01-01"
+no_effect_band_pp = 2.0
+ci_level = 0.90
+
+[bootstrap]
+block = "iso_week"
+replicates = 2000
+seed = 20261220
