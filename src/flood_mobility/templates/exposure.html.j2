@@ -1,0 +1,15 @@
+{% extends "base.html.j2" %}
+{% block title %}Exposure · Charleston flooding{% endblock %}
+{% block main %}
+<p class="eyebrow">H1 and H2 · NOAA CO-OPS station 8665530</p>
+<h1>Flood hours at Charleston Harbor</h1>
+<p>{{ report.findings[0] }}</p>
+{% with id="spec-exposure", spec=specs.exposure, caption="Hours a year at or above 7.0 ft MLLW", note=None %}{% include "_chart.html.j2" %}{% endwith %}
+{% with table=tables.yearly, summary="Every year (table)", open=false %}{% include "_table.html.j2" %}{% endwith %}
+<h2>Can we reproduce the official count?</h2>
+<p>NWS Charleston keeps its own database of tides at or above 7.0 ft. The pre-registered test: our yearly count within ±2 events of theirs in at least 90% of years from {{ ex.nws_years[0] }} to {{ ex.nws_years[1] }}. <span class="verdict">Result: {{ "%.1f" | format(100 * ex.nws_share_within_band) }}% of years, {{ "pass" if ex.nws_pass else "not met" }}</span></p>
+<p>The missed years ({{ ex.nws_missed_years | join(", ") }}) all have the same cause. NOAA's high/low product is a curve fitted to the 6-minute data and can sit slightly below the highest raw reading; NWS counts the raw 6-minute peaks. Counting raw 6-minute peaks instead, {{ "%.0f" | format(100 * ex.nws_sixmin_share_within_band) }}% of years from 1996 match within ±2. The registered rule is kept as written and reported as not met.</p>
+{% if ex.nws_2020s_mean_table %}<p class="note">NWS's tides page says Charleston has averaged 57 events a year since 2020; its own database averages {{ "%.1f" | format(ex.nws_2020s_mean_table) }} for {{ ex.nws_2020s_years[0] }}–{{ ex.nws_2020s_years[1] }}.</p>{% endif %}
+{% with id="spec-nws", spec=specs.nws, caption="Tide events at or above 7.0 ft: our count vs NWS", note=None %}{% include "_chart.html.j2" %}{% endwith %}
+{% with table=tables.nws, summary="Year-by-year comparison (table)", open=false %}{% include "_table.html.j2" %}{% endwith %}
+{% endblock %}

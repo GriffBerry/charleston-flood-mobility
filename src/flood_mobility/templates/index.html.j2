@@ -1,0 +1,25 @@
+{% extends "base.html.j2" %}
+{% block main %}
+<p class="eyebrow">Charleston Harbor tide gauge since 1922 · CHS flights since 2004</p>
+<h1>{{ report.headline }}</h1>
+<section aria-labelledby="findings">
+<h2 id="findings">Three findings</h2>
+<ol class="findings">
+{% for f in report.findings %}<li>{{ f }}</li>
+{% endfor %}
+</ol>
+</section>
+<section aria-labelledby="chart">
+<h2 id="chart">Hours at or above minor flood stage, by year</h2>
+{% with id="spec-exposure", spec=specs.exposure, caption="Hours a year at or above 7.0 ft MLLW at Charleston Harbor", note="Bars count hourly readings at or above the line. The thin line above each bar reaches the upper bound: clock hours whose highest 6-minute reading crossed it (measured from 1996, extrapolated before). Pale bars: years with under 95% of hours recorded, kept out of decade averages." %}{% include "_chart.html.j2" %}{% endwith %}
+{% with table=tables.decades, summary="Decade averages (table)", open=false %}{% include "_table.html.j2" %}{% endwith %}
+</section>
+<section aria-labelledby="frame">
+<h2 id="frame">How to read this</h2>
+<p>Risk is <strong>exposure × sensitivity</strong>. Exposure is how often the harbor sits above the National Weather Service flood lines; it is measured directly and has grown several-fold. Sensitivity is how much a transport system responds per flood hour. Flights are the first system measured, with a hypothesis registered before any flight data was opened. Roads and the port come next, once their data is available.</p>
+</section>
+<section aria-labelledby="limits">
+<h2 id="limits">What this can't tell you</h2>
+<ul>{% for l in report.limits %}<li>{{ l }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

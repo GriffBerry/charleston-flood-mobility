@@ -1,0 +1,6 @@
+<figure>
+<figcaption>{{ caption }}</figcaption>
+<div class="chart" data-spec="{{ id }}" role="img" aria-label="{{ caption }}"></div>
+<script type="application/json" id="{{ id }}">{{ spec | tojson }}</script>
+{% if note %}<p class="note">{{ note }}</p>{% endif %}
+</figure>

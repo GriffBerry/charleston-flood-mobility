@@ -3,11 +3,11 @@
 # A first full fetch from upstream takes hours (BTS serves ~240 KB/s per connection); see
 # README "How to run it" for restoring snapshots from the GitHub Release instead.
 
-.PHONY: all setup lint format typecheck test check data build analyze pipeline thresholds clean
+.PHONY: all setup lint format typecheck test check data restore build analyze site pipeline thresholds clean
 
 all: setup check pipeline
 
-pipeline: data build analyze
+pipeline: data build analyze site
 
 setup:
 	uv sync --frozen
@@ -36,6 +36,13 @@ build:
 
 analyze:
 	uv run flood-mobility analyze
+
+site:
+	uv run flood-mobility site
+
+# Download released snapshots (GitHub Release assets) instead of fetching upstream.
+restore:
+	uv run flood-mobility restore
 
 # Live check of config thresholds against NOAA station metadata (network).
 thresholds:

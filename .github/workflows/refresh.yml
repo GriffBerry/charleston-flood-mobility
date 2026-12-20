@@ -1,0 +1,114 @@
+name: Weekly refresh
+
+# Restore released snapshots, fetch what's new upstream, validate, rebuild, re-analyze and
+# publish. Every decision lives in `flood-mobility refresh` (tested Python); this file only
+# acts on data/reports/outcome.json:
+#   ok      commit manifest, results, README and figure; release new snapshots; deploy
+#   failed  no commit, no deploy (the site keeps the last good build); open or update an issue
+
+on:
+  schedule:
+    - cron: "41 13 * * 2" # Tuesdays 13:41 UTC (off the hour; BTS posts monthly files mid-month)
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: "Test the issue path without touching any data"
+        type: boolean
+        default: false
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      status: ${{ steps.outcome.outputs.status }}
+      committed: ${{ steps.commit.outputs.committed }}
+    env:
+      DO_NOT_TRACK: "1"
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install (from lockfile)
+        run: uv sync --frozen
+
+      - name: Restore released snapshots (hash-checked against the manifest)
+        if: ${{ !inputs.simulate_failure }}
+        run: uv run flood-mobility restore
+
+      - name: Refresh, validate, rebuild, analyze
+        run: uv run flood-mobility refresh ${{ inputs.simulate_failure && '--simulate-failure' || '' }}
+
+      - name: Read outcome
+        id: outcome
+        run: |
+          jq . data/reports/outcome.json
+          echo "status=$(jq -r .status data/reports/outcome.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Commit refreshed data and results
+        id: commit
+        if: steps.outcome.outputs.status == 'ok'
+        run: |
+          git config user.name "Griff Berry"
+          git config user.email "228808114+GriffBerry@users.noreply.github.com"
+          git add data/manifest.csv results README.md docs/img/flood_hours.svg
+          if git diff --cached --quiet; then
+            echo "Nothing changed upstream."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore(data): weekly refresh $(date -u +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publish new snapshots as a Release (ADR-0002)
+        if: steps.commit.outputs.committed == 'true'
+        run: |
+          uv run flood-mobility release-assets --outcome data/reports/outcome.json
+          if ls build/release/*.tar.gz > /dev/null 2>&1; then
+            day="$(date -u +%F)"
+            gh release create "data-${day}-${GITHUB_RUN_ID}" build/release/*.tar.gz \
+              --title "Data snapshot ${day}" --notes-file build/release/NOTES.md
+          fi
+
+      - name: Open or update an issue
+        if: steps.outcome.outputs.status == 'failed'
+        run: |
+          gh label create data-health --color B60205 \
+            --description "Automated data refresh problems" 2>/dev/null || true
+          title="$(jq -r .title data/reports/outcome.json)"
+          gh issue list --state open --label data-health --json number,title > open-issues.json
+          existing="$(jq -r --arg t "$title" '.[] | select(.title == $t) | .number' open-issues.json | head -n 1)"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file data/reports/issue.md
+          else
+            gh issue create --title "$title" --label data-health --body-file data/reports/issue.md
+          fi
+
+      - name: Mark the run failed if the refresh failed
+        if: steps.outcome.outputs.status == 'failed'
+        run: |
+          echo "::error::$(jq -r .title data/reports/outcome.json)"
+          exit 1
+
+  deploy:
+    needs: refresh
+    if: needs.refresh.outputs.committed == 'true'
+    # Pushes made with GITHUB_TOKEN don't trigger other workflows, so deploy explicitly.
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: main
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

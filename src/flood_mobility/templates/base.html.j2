@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Charleston flooding and transportation{% endblock %}</title>
+<meta name="description" content="{{ report.headline }}">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">charleston-flood-mobility</a>
+  <nav aria-label="Pages">
+  {% for file, label in pages %}
+    <a href="{{ file }}"{% if file == current %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+  </nav>
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <p>Data: NOAA CO-OPS (station 8665530), NWS Charleston coastal flood database, Iowa Environmental Mesonet (KCHS observations), NHC HURDAT2, and BTS On-Time Reporting. US-government and public-domain sources; this project is independent and not affiliated with or endorsed by any of them.</p>
+  <p>Tides through {{ tides_through }} · flights through {{ flights_through }} · built {{ built }} · <a href="{{ repo_url }}">Code, analysis plan and data manifest on GitHub</a> (MIT).</p>
+</footer>
+{% for s in scripts %}
+<script src="{{ s.src }}" integrity="{{ s.integrity }}" crossorigin="anonymous"></script>
+{% endfor %}
+<script>
+(function () {
+  var fallback = "The chart could not load. The table on this page has every value.";
+  document.querySelectorAll("[data-spec]").forEach(function (el) {
+    if (typeof vegaEmbed === "undefined") { el.textContent = fallback; return; }
+    var spec = JSON.parse(document.getElementById(el.dataset.spec).textContent);
+    vegaEmbed(el, spec, { actions: false, renderer: "svg" }).catch(function () {
+      el.textContent = fallback;
+    });
+  });
+})();
+</script>
+</body>
+</html>

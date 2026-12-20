@@ -90,7 +90,7 @@ def decade_table(yearly: pd.DataFrame, reps: int, seed: int, last_full_year: int
         last = int(g["year"].max())
         row: dict[str, Any] = {
             "decade": decade,
-            "label": f"{decade}s" if last >= decade + 9 else f"{decade}-{last % 100:02d}",
+            "label": f"{decade}s" if last >= decade + 9 else f"{decade}–{last % 100:02d}",
             "years": len(g),
         }
         for lvl in LEVELS:

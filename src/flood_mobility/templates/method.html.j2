@@ -1,0 +1,25 @@
+{% extends "base.html.j2" %}
+{% block title %}Method & limits · Charleston flooding{% endblock %}
+{% block main %}
+<h1>Method &amp; limits</h1>
+<h2>Pre-registration</h2>
+<p>The <a href="{{ repo_url }}/blob/main/docs/analysis-plan.md">analysis plan</a> was committed before any flight data was read: hypotheses, event cutoffs, model, placebos, robustness checks and the decision rule. Later details are logged in its Deviations section with dates, each marked as written before or after the result it affects. Git history shows the order.</p>
+<h2>Event definitions</h2>
+<ul>
+<li><strong>Flood hour:</strong> CO-OPS hourly height ≥ 7.0 ft MLLW (NWS Charleston advisory line). Also 7.5 and 8.0 ft.</li>
+<li><strong>Heavy rain:</strong> &gt; 0.30 in in the hour (federal observing handbook FMH-1).</li>
+<li><strong>High wind:</strong> gust ≥ 35 kt or sustained ≥ 27 kt (NWS Charleston Wind Advisory, converted to knots).</li>
+<li><strong>IFR:</strong> ceiling &lt; 1,000 ft or visibility &lt; 3 mi (Aviation Weather Center).</li>
+<li><strong>Thunderstorm:</strong> a "TS" present-weather code.</li>
+<li><strong>Tropical:</strong> KCHS inside a HURDAT2 system's 34-kt wind radius, interpolated hourly.</li>
+</ul>
+<h2>Data handling</h2>
+<ul>
+<li>Every download is a dated, read-only snapshot with a SHA-256 in a committed manifest; upstream revisions add a new snapshot instead of overwriting.</li>
+<li>Schemas are validated with pandera; the dbt warehouse tests a gap-free UTC hourly grid, unique keys and nested thresholds.</li>
+<li>All times are UTC. Flight schedules are converted from local time with America/New_York.</li>
+<li>The data is small ({{ counts.hourly }} hourly tide readings, {{ counts.sixmin }} 6-minute readings, {{ counts.flights }} CHS flight records), so it runs on a laptop with DuckDB.</li>
+</ul>
+<h2>What this can't tell you</h2>
+<ul>{% for l in report.limits %}<li>{{ l }}</li>{% endfor %}</ul>
+{% endblock %}

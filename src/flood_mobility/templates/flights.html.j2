@@ -1,0 +1,25 @@
+{% extends "base.html.j2" %}
+{% block title %}Flights · Charleston flooding{% endblock %}
+{% block main %}
+<p class="eyebrow">H3 and H4 · BTS On-Time Reporting, CHS departures {{ fl.window[0] }} to {{ fl.window[1] }}</p>
+<h1>Do flood tides disrupt Charleston flights?</h1>
+<p>{{ report.findings[1] }}</p>
+<p><span class="verdict">Pre-registered verdict: {{ fl.h3_verdict }}</span></p>
+<p class="note">Unit: each UTC hour with scheduled departures ({{ "{:,}".format(fl.hours_in_main_model) }} hours, {{ "{:,}".format(fl.departures) }} departures). Outcome: share of departures 15+ minutes late, cancelled or diverted (baseline {{ "%.1f" | format(fl.baseline_disrupted_pct) }}%). Weighted by departures, with hour-of-week and year×month fixed effects; 90% intervals clustered by week, checked by a week-block bootstrap. Grey band: ±{{ fl.band_pp }} points, the pre-registered no-effect zone. Tidal flood hours in the model: {{ fl.tide_flood_hours_in_model }}.</p>
+{% with id="spec-main", spec=specs.main, caption="Effect of each condition on the disrupted share (percentage points, 90% interval)", note=None %}{% include "_chart.html.j2" %}{% endwith %}
+{% with table=tables.main, summary="Main model (table)", open=false %}{% include "_table.html.j2" %}{% endwith %}
+<h2>Checks on the tide estimate</h2>
+<p>Placebos should show nothing; robustness checks should agree with the main model.</p>
+{% with id="spec-checks", spec=specs.checks, caption="Tide coefficient across placebos and robustness checks (pp, 90% interval)", note=None %}{% include "_chart.html.j2" %}{% endwith %}
+{% with table=tables.checks, summary="Checks (table)", open=false %}{% include "_table.html.j2" %}{% endwith %}
+<h2>Dose-response</h2>
+{% with id="spec-dose", spec=specs.dose, caption="Disrupted share by hourly tide height, vs below 6.0 ft (pp, 90% interval)", note=None %}{% include "_chart.html.j2" %}{% endwith %}
+<h2>Event study</h2>
+<p>Each flagged hour compared with the same hour of the week one and two weeks before and after, without that flag or a holiday.</p>
+{% with table=tables.event_study, summary="Event study (table)", open=true %}{% include "_table.html.j2" %}{% endwith %}
+<h2>Secondary outcomes</h2>
+{% with table=tables.secondary, summary="Arrivals, cancellations, mean delay (table)", open=true %}{% include "_table.html.j2" %}{% endwith %}
+<h2>BTS delay causes (described, not modelled)</h2>
+{% with table=tables.causes, summary="Delay minutes by cause (table)", open=false %}{% include "_table.html.j2" %}{% endwith %}
+<p class="note">BTS's "Weather" cause covers only extreme weather (such as a hurricane or blizzard); non-extreme weather is coded under National Aviation System (NAS) delay, so the weather column understates weather. Source: <a href="https://www.bts.gov/topics/airlines-and-airports/understanding-reporting-causes-flight-delays-and-cancellations">BTS, Understanding the Reporting of Causes of Flight Delays and Cancellations</a>.</p>
+{% endblock %}

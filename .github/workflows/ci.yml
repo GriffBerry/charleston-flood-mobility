@@ -30,5 +30,9 @@ jobs:
           uv run ruff format --check .
       - name: Type-check (strict, src/)
         run: uv run mypy
-      - name: Tests (no network; fixtures only)
+      - name: Tests (no network; fixtures only; includes a dbt build of the fixture warehouse)
         run: uv run pytest
+      - name: README matches the committed results
+        run: |
+          uv run flood-mobility site --out build/site --figure build/flood_hours.svg
+          git diff --exit-code README.md

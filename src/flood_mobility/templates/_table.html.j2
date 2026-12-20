@@ -1,0 +1,8 @@
+<details class="table-view"{% if open %} open{% endif %}>
+<summary>{{ summary }}</summary>
+<div class="scroll"><table>
+<thead><tr>{% for h in table.header %}<th{% if loop.index > 1 %} class="num"{% endif %}>{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in table.rows %}<tr>{% for c in row %}<td{% if loop.index > 1 %} class="num"{% endif %}>{{ c }}</td>{% endfor %}</tr>
+{% endfor %}</tbody>
+</table></div>
+</details>

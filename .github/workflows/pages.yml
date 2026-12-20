@@ -1,0 +1,58 @@
+name: Pages
+
+# Build the site from the committed results/ and deploy it. The heavy rebuild (restore,
+# fetch, dbt, models) runs in the weekly refresh; this job only renders. It fails if the
+# committed README doesn't match what the code renders from results/.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: "Git ref to build (empty = the triggering commit)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install (from lockfile)
+        run: uv sync --frozen
+      - name: Render site and README from results/
+        run: uv run flood-mobility site --figure build/flood_hours.svg
+      - name: README numbers match the results
+        run: git diff --exit-code README.md
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
