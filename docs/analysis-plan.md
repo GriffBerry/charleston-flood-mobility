@@ -124,6 +124,9 @@ Each entry says whether it was written before or after the result it affects was
 4. **Hourly-peak events (section 10)**: an hour higher than each of the 6 hours before it and at least as high as each of the 6 hours after it.
 5. **NWS comparison years** follow NWS's local (LST/LDT) calendar: CO-OPS high/low times are converted from GMT to `America/New_York` before counting.
 
+### 2026-12-20: BTS documentation confirmed (written before any flight result)
+BTS's page "Understanding the Reporting of Causes of Flight Delays and Cancellations" (read 2026-12-20) confirms two items marked unverified above: cause-of-delay reporting began in **June 2003**, so a 2004 start is the first full year with cause fields; and the "Weather" cause covers only **extreme** weather, with non-extreme weather coded under NAS. No analysis choice changes.
+
 ### 2026-12-20: flight-panel details (written before any flight result)
 1. **Hours with no weather observation** have unknown flags. They are dropped from the models (complete cases); the count is reported.
 2. **Arrival dates.** BTS `FlightDate` is the scheduled departure date. An arrival is moved to the next day when `CRSArrTime < CRSDepTime`. This is approximate for non-Eastern origins and only affects the secondary arrivals outcome.
