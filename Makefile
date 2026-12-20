@@ -1,9 +1,13 @@
-# One command rebuilds everything from a fresh clone: `make all`.
-# Pipeline targets are added phase by phase (see README "How it works").
+# One command rebuilds everything: `make all`.
+#   setup + checks -> data (fetch missing snapshots) -> warehouse (load + dbt build) -> results
+# A first full fetch from upstream takes hours (BTS serves ~240 KB/s per connection); see
+# README "How to run it" for restoring snapshots from the GitHub Release instead.
 
-.PHONY: all setup lint format typecheck test check thresholds clean
+.PHONY: all setup lint format typecheck test check data build analyze pipeline thresholds clean
 
-all: setup check
+all: setup check pipeline
+
+pipeline: data build analyze
 
 setup:
 	uv sync --frozen
@@ -23,6 +27,15 @@ test:
 	uv run pytest
 
 check: lint typecheck test
+
+data:
+	uv run flood-mobility fetch
+
+build:
+	uv run flood-mobility build
+
+analyze:
+	uv run flood-mobility analyze
 
 # Live check of config thresholds against NOAA station metadata (network).
 thresholds:

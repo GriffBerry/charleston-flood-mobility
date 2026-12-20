@@ -1,4 +1,6 @@
 # Hooks call the project's own pinned tools through uv, so local and CI versions never drift.
+# Snapshot fixtures are byte-exact upstream data (hash-checked): never rewrite them.
+exclude: ^tests/fixtures/data/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0

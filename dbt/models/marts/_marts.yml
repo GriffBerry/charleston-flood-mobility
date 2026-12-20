@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: mart_exposure_yearly
+    description: Flood hours per UTC year at the NWS thresholds (hourly heights), plus the 6-minute comparison.
+    columns:
+      - name: year
+        data_tests: [unique, not_null]
+      - name: hours_observed
+        data_tests: [not_null]
+  - name: mart_nws_comparison
+    description: Our tide-event counts vs NWS Charleston's database, by local year.
+    columns:
+      - name: year
+        data_tests: [unique, not_null]
+  - name: mart_flight_panel
+    description: Hourly UTC panel for the flight models (analysis plan sections 4-8).
+    config:
+      tags: ["flights"]
+    columns:
+      - name: hour_utc
+        data_tests: [unique, not_null]
+      - name: local_hour_of_week
+        data_tests: [not_null]

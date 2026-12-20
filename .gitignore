@@ -19,6 +19,8 @@ build/
 # data/manifest.csv IS committed.
 data/snapshots/
 data/reports/
+data/cache/
+manifest.lock
 data/*.duckdb
 data/*.duckdb.wal
 

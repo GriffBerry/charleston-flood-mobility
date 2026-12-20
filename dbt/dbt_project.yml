@@ -1,0 +1,33 @@
+name: flood_mobility
+version: "0.1.0"
+config-version: 2
+profile: flood_mobility
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: target
+clean-targets: [target, logs]
+
+flags:
+  send_anonymous_usage_stats: false
+
+# Thresholds and windows come from config/*.toml through `flood-mobility build`, so they live
+# in one place. Run dbt through that command, not directly.
+vars:
+  thr_minor: 7.0
+  thr_moderate: 7.5
+  thr_major: 8.0
+  exposure_first_year: 1922
+  flights_start: "2004-01-01"
+  with_flights: false
+
+models:
+  flood_mobility:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table

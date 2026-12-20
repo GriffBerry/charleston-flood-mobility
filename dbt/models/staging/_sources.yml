@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Validated snapshots loaded by `flood_mobility.load` (pandera schemas in schemas.py).
+    tables:
+      - name: coops_hourly
+        description: NOAA CO-OPS 8665530 hourly heights, ft MLLW, GMT.
+      - name: coops_6min
+        description: NOAA CO-OPS 8665530 6-minute water levels, ft MLLW, GMT (1996+).
+      - name: coops_hilo
+        description: NOAA CO-OPS 8665530 high and low tides, ft MLLW, GMT.
+      - name: nws_events
+        description: NWS Charleston coastal flood event database (tides >= 7.0 ft MLLW), local time.
+      - name: iem_asos
+        description: KCHS routine and special observations from the Iowa Environmental Mesonet, UTC.
+      - name: hurdat2_fixes
+        description: NHC HURDAT2 Atlantic best-track fixes.
+      - name: bts_flights
+        description: BTS On-Time Reporting rows with Origin or Dest = CHS.
+  - name: derived
+    description: Tables computed in Python where SQL is the wrong tool (storm geometry).
+    tables:
+      - name: tropical_hours
+        description: UTC hours when KCHS is inside a HURDAT2 system's 34-kt wind radius.

@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import tomllib
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -135,3 +136,80 @@ def verify_against_metadata(
 def load_metadata(path: Path) -> dict[str, Any]:
     data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
     return data
+
+
+@dataclass(frozen=True)
+class EventsConfig:
+    """Event cutoffs and analysis settings from config/events.toml (analysis plan section 3)."""
+
+    flood_ft: float
+    moderate_ft: float
+    major_ft: float
+    dose_bins_ft: tuple[float, ...]
+    placebo_subflood_ft: tuple[float, float]
+    heavy_rain_in: float
+    gust_kt: float
+    sustained_kt: float
+    ifr_ceiling_ft: float
+    ifr_visibility_mi: float
+    lifr_ceiling_ft: float
+    lifr_visibility_mi: float
+    thunder_token: str
+    tropical_exclusion_h: int
+    holiday_pad_days: int
+    airport: str
+    local_tz: str
+    flights_start: date
+    no_effect_band_pp: float
+    ci_level: float
+    bootstrap_replicates: int
+    bootstrap_seed: int
+
+    def dbt_vars(self) -> dict[str, object]:
+        return {
+            "heavy_rain_in": self.heavy_rain_in,
+            "gust_kt": self.gust_kt,
+            "sustained_kt": self.sustained_kt,
+            "ifr_ceiling_ft": self.ifr_ceiling_ft,
+            "ifr_visibility_mi": self.ifr_visibility_mi,
+            "lifr_ceiling_ft": self.lifr_ceiling_ft,
+            "lifr_visibility_mi": self.lifr_visibility_mi,
+            "thunder_token": self.thunder_token,
+            "holiday_pad_days": self.holiday_pad_days,
+            "airport": self.airport,
+        }
+
+
+def load_events_config(path: Path) -> EventsConfig:
+    with path.open("rb") as fh:
+        raw = tomllib.load(fh)
+    tide, wx, fl = raw["tide"], raw["weather"], raw["flights"]
+    lo, hi = raw["tide"]["placebo_subflood_ft_mllw"]
+    if not (tide["flood_ft_mllw"] < tide["moderate_ft_mllw"] < tide["major_ft_mllw"]):
+        raise ValueError(f"{path}: tide thresholds must increase")
+    if raw["bootstrap"]["block"] != "iso_week":
+        raise ValueError(f"{path}: only iso_week bootstrap blocks are implemented")
+    return EventsConfig(
+        flood_ft=float(tide["flood_ft_mllw"]),
+        moderate_ft=float(tide["moderate_ft_mllw"]),
+        major_ft=float(tide["major_ft_mllw"]),
+        dose_bins_ft=tuple(float(x) for x in tide["dose_bins_ft_mllw"]),
+        placebo_subflood_ft=(float(lo), float(hi)),
+        heavy_rain_in=float(wx["heavy_rain_in_per_hr"]),
+        gust_kt=float(wx["gust_kt"]),
+        sustained_kt=float(wx["sustained_kt"]),
+        ifr_ceiling_ft=float(wx["ifr_ceiling_ft"]),
+        ifr_visibility_mi=float(wx["ifr_visibility_mi"]),
+        lifr_ceiling_ft=float(wx["lifr_ceiling_ft"]),
+        lifr_visibility_mi=float(wx["lifr_visibility_mi"]),
+        thunder_token=str(wx["thunder_token"]),
+        tropical_exclusion_h=int(raw["tropical"]["exclusion_window_hours"]),
+        holiday_pad_days=int(raw["holidays"]["pad_days"]),
+        airport=str(fl["airport"]),
+        local_tz=str(fl["local_tz"]),
+        flights_start=date.fromisoformat(fl["start"]),
+        no_effect_band_pp=float(fl["no_effect_band_pp"]),
+        ci_level=float(fl["ci_level"]),
+        bootstrap_replicates=int(raw["bootstrap"]["replicates"]),
+        bootstrap_seed=int(raw["bootstrap"]["seed"]),
+    )

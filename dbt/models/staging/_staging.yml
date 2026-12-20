@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_coops_hourly
+    columns:
+      - name: ts_utc
+        data_tests: [unique, not_null]
+  - name: stg_coops_6min
+    columns:
+      - name: ts_utc
+        data_tests: [unique, not_null]
+  - name: stg_coops_hilo
+    columns:
+      - name: ts_utc
+        data_tests: [unique, not_null]
+      - name: tide_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["H", "HH", "L", "LL"]
+  - name: stg_nws_events
+    columns:
+      - name: tide_ft
+        data_tests: [not_null]

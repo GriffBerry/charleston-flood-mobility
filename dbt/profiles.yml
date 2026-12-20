@@ -1,0 +1,8 @@
+flood_mobility:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      # Set by `flood-mobility build` (absolute path to the warehouse file).
+      path: "{{ env_var('CFM_DUCKDB_PATH') }}"
+      threads: 4
