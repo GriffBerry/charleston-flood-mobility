@@ -80,7 +80,8 @@ def test_cli_site_writes_readme_and_figure(results: Path, tmp_path: Path) -> Non
     ]
     assert cli.main(args) == 0
     text = (tmp_path / "README.md").read_text()
-    assert text.startswith("# Charleston flooding") and "YOUR-USERNAME" in text
+    assert text.startswith("# Charleston flooding")
+    assert "github.com/GriffBerry/charleston-flood-mobility/actions" in text
     assert readme.write(results, FIXTURE_DATA, tmp_path / "README.md") is False
 
 

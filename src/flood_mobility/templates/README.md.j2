@@ -1,6 +1,6 @@
 # Charleston flooding and transportation
 
-[![CI](https://github.com/YOUR-USERNAME/charleston-flood-mobility/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USERNAME/charleston-flood-mobility/actions/workflows/ci.yml)
+[![CI](https://github.com/GriffBerry/charleston-flood-mobility/actions/workflows/ci.yml/badge.svg)](https://github.com/GriffBerry/charleston-flood-mobility/actions/workflows/ci.yml)
 
 **Question:** how much does coastal flooding disrupt Charleston's transportation, and how fast is that exposure growing?
 
