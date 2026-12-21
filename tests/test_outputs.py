@@ -48,6 +48,9 @@ def test_site_builds_all_pages_and_specs_render(results: Path, tmp_path: Path) -
     for spec in [charts.exposure_spec(r.yearly), charts.nws_spec(r.nws), *specs.values()]:
         assert charts.render_svg(spec).startswith("<svg")
     assert tables["main"].rows
+    # Coefficient x-axis titles stay inside a narrow (phone) plot: anchored at the axis end.
+    x_enc = specs["main"]["layer"][2]["layer"][0]["encoding"]["x"]
+    assert x_enc["axis"]["titleAnchor"] == "end"
 
 
 def test_site_without_flight_results(results: Path, tmp_path: Path) -> None:

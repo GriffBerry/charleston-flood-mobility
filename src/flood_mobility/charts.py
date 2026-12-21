@@ -230,7 +230,14 @@ def coef_spec(rows: pd.DataFrame, band: float, x_title: str) -> Spec:
                         "mark": {"type": "rule", "color": BLUE, "strokeWidth": 2},
                         "encoding": {
                             "y": y,
-                            "x": {"field": "lo", "type": "quantitative", "title": x_title},
+                            "x": {
+                                "field": "lo",
+                                "type": "quantitative",
+                                "title": x_title,
+                                # End-anchored so a narrow plot can't push the title
+                                # past the right edge; it spills left under the labels.
+                                "axis": {"titleAnchor": "end"},
+                            },
                             "x2": {"field": "hi"},
                             "tooltip": tooltip,
                         },
