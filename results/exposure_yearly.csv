@@ -103,4 +103,4 @@ year,hours_possible,hours_observed,completeness,complete,upper_method,minor_lowe
 2023,8760,8760,1,True,6-minute maximum,144,213,1.5625,48,70,1.65476,11,16,1.8,9.654
 2024,8784,8784,1,True,6-minute maximum,98,144,1.5625,18,27,1.65476,2,5,1.8,8.253
 2025,8760,8760,1,True,6-minute maximum,101,151,1.5625,21,33,1.65476,2,3,1.8,8.318
-2026,8016,8016,1,True,6-minute maximum,111,161,1.5625,27,39,1.65476,4,6,1.8,8.341
+2026,8016,8016,1,True,6-minute maximum,111,164,1.5625,27,39,1.65476,4,6,1.8,8.341
